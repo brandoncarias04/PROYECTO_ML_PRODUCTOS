@@ -116,8 +116,9 @@ def predecir(datos: DatosProduccion):
     # Escalar los datos
     datos_escalados = escalador.transform(datos_df)
 
-    # Realizar prediccion
-    prediccion = int(modelo.predict(datos_escalados)[0])
+
+    # Definir umbral de decision
+    UMBRAL_DECISION = 0.50
 
     # Obtener probabilidad de defecto
     probabilidades = modelo.predict_proba(datos_escalados)[0]
@@ -127,6 +128,12 @@ def predecir(datos: DatosProduccion):
     probabilidad_defecto = float(
         probabilidades[indice_defecto]
     )
+
+    # Clasificar utilizando el umbral establecido
+    prediccion = int(
+        probabilidad_defecto >= UMBRAL_DECISION
+    )
+
 
     # Interpretar resultado
     if prediccion == 1:

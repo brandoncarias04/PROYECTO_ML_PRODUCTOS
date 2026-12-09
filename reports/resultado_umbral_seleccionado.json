@@ -1,0 +1,18 @@
+{
+    "umbral_seleccionado": 0.65,
+    "accuracy": 0.798,
+    "precision": 0.3204,
+    "recall": 0.5156,
+    "f1_score": 0.3952,
+    "roc_auc": 0.7731,
+    "matriz_confusion": [
+        [
+            1464,
+            280
+        ],
+        [
+            124,
+            132
+        ]
+    ]
+}
