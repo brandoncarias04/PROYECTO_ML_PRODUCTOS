@@ -1,0 +1,14 @@
+
+# Entorno virtual
+venv/
+.venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Configuraciones y secretos
+.env
+
+# Archivos temporales del editor
+.vscode/

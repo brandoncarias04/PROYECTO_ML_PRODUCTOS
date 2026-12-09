@@ -1,0 +1,165 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detección de Productos Defectuosos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Sistema de Detección de Productos Defectuosos</h1>
+        <p>Predicción inteligente mediante Machine Learning</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Evaluación de producción</h2>
+            <p class="description">
+                Ingresa las características de producción para evaluar
+                si un producto podría presentar defectos.
+            </p>
+
+            <form id="formulario">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="linea_produccion">Línea de producción</label>
+                        <select id="linea_produccion" name="linea_produccion" required>
+                            <option value="Linea_A">Línea A</option>
+                            <option value="Linea_B">Línea B</option>
+                            <option value="Linea_C">Línea C</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="turno">Turno</label>
+                        <select id="turno" name="turno" required>
+                            <option value="Manana">Mañana</option>
+                            <option value="Tarde">Tarde</option>
+                            <option value="Noche">Noche</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="temperatura_c">Temperatura (°C)</label>
+                        <input type="number" id="temperatura_c" name="temperatura_c" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="presion_bar">Presión (bar)</label>
+                        <input type="number" id="presion_bar" name="presion_bar" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="velocidad_unidades_h">Velocidad (unidades/hora)</label>
+                        <input type="number" id="velocidad_unidades_h" name="velocidad_unidades_h" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="humedad_pct">Humedad (%)</label>
+                        <input type="number" id="humedad_pct" name="humedad_pct" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vibracion_mm_s">Vibración (mm/s)</label>
+                        <input type="number" id="vibracion_mm_s" name="vibracion_mm_s" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="horas_operacion_maquina">Horas de operación de máquina</label>
+                        <input type="number" id="horas_operacion_maquina" name="horas_operacion_maquina" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dias_desde_mantenimiento">Días desde mantenimiento</label>
+                        <input type="number" id="dias_desde_mantenimiento" name="dias_desde_mantenimiento" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experiencia_operador">Experiencia del operador</label>
+                        <select id="experiencia_operador" name="experiencia_operador" required>
+                            <option value="Baja">Baja</option>
+                            <option value="Media">Media</option>
+                            <option value="Alta">Alta</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn">
+                    Evaluar producto
+                </button>
+            </form>
+
+            <div id="resultado" class="resultado">
+                <h3 id="mensaje"></h3>
+                <p>Probabilidad de defecto:</p>
+                <p id="probabilidad" class="probabilidad"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Proyecto académico de Machine Learning - Detección de productos defectuosos
+    </footer>
+
+    <script>
+        const formulario = document.getElementById("formulario");
+
+        formulario.addEventListener("submit", async function(evento) {
+            evento.preventDefault();
+
+            const datos = Object.fromEntries(
+                new FormData(formulario).entries()
+            );
+
+            for (const campo in datos) {
+                if (
+                    campo !== "linea_produccion" &&
+                    campo !== "turno" &&
+                    campo !== "experiencia_operador"
+                ) {
+                    datos[campo] = Number(datos[campo]);
+                }
+            }
+
+            const resultado = document.getElementById("resultado");
+            const mensaje = document.getElementById("mensaje");
+            const probabilidad = document.getElementById("probabilidad");
+
+            resultado.style.display = "block";
+            mensaje.textContent = "Evaluando producto...";
+            probabilidad.textContent = "";
+
+            try {
+                const respuesta = await fetch("http://127.0.0.1:8000/predecir", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(datos)
+                });
+
+                if (!respuesta.ok) {
+                    throw new Error("No se pudo realizar la predicción");
+                }
+
+                const resultadoAPI = await respuesta.json();
+
+                mensaje.textContent = resultadoAPI.resultado;
+                probabilidad.textContent =
+                    resultadoAPI.probabilidad_defecto + "%";
+
+            } catch (error) {
+                mensaje.textContent = "Error al conectar con la API";
+                probabilidad.textContent = error.message;
+            }
+        });
+    </script>
+
+</body>
+</html>
