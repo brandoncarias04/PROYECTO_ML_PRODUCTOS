@@ -1,0 +1,62 @@
+{
+    "tipo_monitoreo": "Data Drift",
+    "metodo": "Population Stability Index (PSI)",
+    "registros_referencia": 7000,
+    "registros_actuales_simulados": 3000,
+    "variables_analizadas": 10,
+    "variables_con_cambio_significativo": 0,
+    "umbral_sin_cambio": 0.1,
+    "umbral_cambio_moderado": 0.2,
+    "resultados": [
+        {
+            "variable": "linea_produccion",
+            "psi": 0.000665,
+            "estado": "Sin cambio significativo"
+        },
+        {
+            "variable": "turno",
+            "psi": 0.000267,
+            "estado": "Sin cambio significativo"
+        },
+        {
+            "variable": "temperatura_c",
+            "psi": 0.002921,
+            "estado": "Sin cambio significativo"
+        },
+        {
+            "variable": "presion_bar",
+            "psi": 0.005999,
+            "estado": "Sin cambio significativo"
+        },
+        {
+            "variable": "velocidad_unidades_h",
+            "psi": 0.005182,
+            "estado": "Sin cambio significativo"
+        },
+        {
+            "variable": "humedad_pct",
+            "psi": 0.004896,
+            "estado": "Sin cambio significativo"
+        },
+        {
+            "variable": "vibracion_mm_s",
+            "psi": 0.003263,
+            "estado": "Sin cambio significativo"
+        },
+        {
+            "variable": "horas_operacion_maquina",
+            "psi": 0.001681,
+            "estado": "Sin cambio significativo"
+        },
+        {
+            "variable": "dias_desde_mantenimiento",
+            "psi": 0.003256,
+            "estado": "Sin cambio significativo"
+        },
+        {
+            "variable": "experiencia_operador",
+            "psi": 0.000617,
+            "estado": "Sin cambio significativo"
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+﻿variable,psi,estado
+linea_produccion,0.000665,Sin cambio significativo
+turno,0.000267,Sin cambio significativo
+temperatura_c,0.002921,Sin cambio significativo
+presion_bar,0.005999,Sin cambio significativo
+velocidad_unidades_h,0.005182,Sin cambio significativo
+humedad_pct,0.004896,Sin cambio significativo
+vibracion_mm_s,0.003263,Sin cambio significativo
+horas_operacion_maquina,0.001681,Sin cambio significativo
+dias_desde_mantenimiento,0.003256,Sin cambio significativo
+experiencia_operador,0.000617,Sin cambio significativo

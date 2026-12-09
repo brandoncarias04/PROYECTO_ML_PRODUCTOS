@@ -27,3 +27,8 @@ jobs:
 
       - name: Ejecutar pruebas
         run: python -m pytest -v
+      - name: Ejecutar pruebas
+        run: python -m pytest -v
+
+      - name: Ejecutar monitoreo de Data Drift
+        run: python notebooks/06_monitoreo_drift.py
